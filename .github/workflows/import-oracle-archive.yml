@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "oracle-beta-upload.zip"
+      - ".github/workflows/import-oracle-archive.yml"
   workflow_dispatch:
 
 permissions:
