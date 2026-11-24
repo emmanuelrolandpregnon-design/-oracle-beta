@@ -30,6 +30,9 @@ jobs:
           test -f /tmp/oracle-source/scripts/run_beta.py
           test -f /tmp/oracle-source/docs/DEPLOYMENT_BETA.md
           cp -a /tmp/oracle-source/. .
+          # The archive's CI workflow needs GitHub Actions workflow-write permission.
+          # Keep this importer workflow and omit the unrelated CI workflow for this first import.
+          rm -f .github/workflows/ci.yml
           rm -f oracle-beta-upload.zip
 
       - name: Commit imported source
