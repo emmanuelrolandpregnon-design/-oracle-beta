@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1017">
+  <meta name="description" content="ORACLE is a computational instrument for observing autonomous artificial worlds.">
+  <title>ORACLE — Living World Instrument</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h4l3-7 5 14 3-7h5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2H3ZM17 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v1h-3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5v14M17 5v14"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7zM19 5v14"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2zM12 9v5M12 18h.01"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 2 16 2 16 0V5M4 12c0 2 16 2 16 0"/></symbol>
+  </svg>
+
+  <div class="app-shell" id="app-shell">
+    <div class="mobile-shade" id="mobile-shade"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand-row">
+        <div class="brand-symbol" aria-hidden="true"><span></span></div>
+        <div class="brand-wordmark">ORACLE<span class="brand-period">.</span><small>WORLD SYSTEMS</small></div>
+      </div>
+      <div class="workspace-label">
+        <div class="workspace-avatar">O</div>
+        <div><strong id="workspace-title">Local workspace</strong><span id="workspace-subtitle">Research environment</span></div>
+        <svg class="icon"><use href="#i-chevron"></use></svg>
+      </div>
+      <nav class="side-nav" id="side-nav"></nav>
+      <div class="sidebar-foot">
+        <div class="engine-indicator"><span class="engine-led"></span><span>ENGINE ONLINE</span><b id="engine-version">V0.1</b></div>
+        <p id="deployment-description">Deterministic survival model<br>Local development edition</p>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"></use></svg></button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-divider">/</span><span id="breadcrumb-world">Worlds</span><span class="crumb-divider">/</span><strong id="breadcrumb-view">Control room</strong></div>
+        <div class="topbar-spacer"></div>
+        <button class="search-trigger" id="command-trigger" type="button"><svg class="icon"><use href="#i-search"></use></svg><span>Jump to...</span><kbd>⌘ K</kbd></button>
+        <div class="topbar-divider"></div>
+        <label class="world-switch" aria-label="Active world"><span class="world-switch-dot"></span><select id="world-select"><option value="">Select world</option></select><svg class="icon"><use href="#i-chevron"></use></svg></label>
+        <button class="new-world-button" id="new-world-top" type="button"><svg class="icon"><use href="#i-plus"></use></svg><span>New world</span></button>
+      </header>
+      <main id="main" tabindex="-1">
+        <div class="boot-screen"><div class="boot-ring"></div><span>INITIALIZING INSTRUMENT</span></div>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="modal builder-modal" id="builder-dialog" aria-labelledby="builder-title">
+    <div class="modal-frame">
+      <div class="modal-heading"><div><span class="eyebrow">WORLD GENERATOR / CONFIGURATION</span><h2 id="builder-title">Create a new world</h2><p>Choose initial conditions. Every parameter below changes the model.</p></div><button class="icon-button" type="button" data-close="builder-dialog" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <form id="builder-form">
+        <div class="builder-section-label"><span>01</span> STARTING GEOGRAPHY</div>
+        <div class="template-grid" id="template-grid"></div>
+        <div class="builder-section-label"><span>02</span> INITIAL CONDITIONS</div>
+        <div class="form-grid">
+          <label class="field"><span>World name</span><input name="name" type="text" minlength="3" maxlength="60" required placeholder="e.g. Ardent Basin" autocomplete="off"></label>
+          <label class="field"><span>Random seed</span><input name="seed" type="number" min="1" max="2147483647" step="1" required value="41027"><small>Same seed and rules reproduce the same evolution.</small></label>
+          <label class="field"><span>Initial population</span><input name="population" type="number" min="10" max="500" step="1" required value="120"><small>Individual agents with needs, supplies and decisions.</small></label>
+          <label class="field"><span>Resource regrowth</span><select name="regrowth_ticks"><option value="2">Every 2 ticks</option><option value="3">Every 3 ticks</option><option value="4">Every 4 ticks</option><option value="5">Every 5 ticks</option><option value="6">Every 6 ticks</option><option value="8">Every 8 ticks</option><option value="10">Every 10 ticks</option><option value="15">Every 15 ticks</option></select><small>Each land sector replenishes up to its capacity.</small></label>
+          <label class="field"><span>Water abundance <output id="water-output">1.25×</output></span><input name="water_abundance" type="range" min="0.2" max="2" step="0.05" value="1.25"><small>Scales freshwater capacity per sector.</small></label>
+          <label class="field"><span>Land fertility <output id="fertility-output">1.20×</output></span><input name="fertility" type="range" min="0.2" max="2" step="0.05" value="1.2"><small>Scales food capacity per sector.</small></label>
+          <label class="field"><span>Need intensity <output id="need-output">1.00×</output></span><input name="need_intensity" type="range" min="0.5" max="2" step="0.05" value="1"><small>Controls how quickly hunger and thirst rise.</small></label>
+          <div class="field field-note"><svg class="icon"><use href="#i-info"></use></svg><span>The first model includes geography, local resources and survival behavior. Economy and institutions are later milestones.</span></div>
+        </div>
+        <div class="form-error" id="builder-error" role="alert" hidden></div>
+        <div class="modal-actions"><span>ENGINE MODEL <b>survival-grid-1</b></span><button class="button button-primary" type="submit" id="create-submit">Generate world <svg class="icon"><use href="#i-arrow"></use></svg></button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal snapshot-modal" id="snapshot-dialog" aria-labelledby="snapshot-title">
+    <div class="modal-frame">
+      <div class="modal-heading"><div><span class="eyebrow">TIMELINE / CHECKPOINT</span><h2 id="snapshot-title">Save simulation state</h2><p>Capture the exact world state, agent histories and observed metrics at this tick.</p></div><button class="icon-button" type="button" data-close="snapshot-dialog" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <form id="snapshot-form">
+        <label class="field"><span>Checkpoint name</span><input name="name" type="text" minlength="1" maxlength="60" required autocomplete="off"></label>
+        <div class="form-error" id="snapshot-error" role="alert" hidden></div>
+        <div class="modal-actions"><span id="snapshot-tick-label">TICK 0000</span><button class="button button-primary" type="submit">Save checkpoint <svg class="icon"><use href="#i-arrow"></use></svg></button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal command-modal" id="command-dialog" aria-label="Jump to a view or action">
+    <div class="command-input-wrap"><svg class="icon"><use href="#i-search"></use></svg><input id="command-input" type="search" placeholder="Search views and actions..." autocomplete="off"><kbd>ESC</kbd></div>
+    <div id="command-results"></div>
+  </dialog>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+</body>
+</html>
+

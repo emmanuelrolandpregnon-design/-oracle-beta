@@ -1,0 +1,35 @@
+# Competitive analysis
+
+Research date: 2026-11-23. This is a capability audit and product positioning document, not a ranking. Public documentation and source descriptions establish the capabilities below; no matched model, hardware or dataset has been used to compare product performance.
+
+| Product / category | Demonstrated strengths | Relevant trade-off for ORACLE's target workflow | Realistic ORACLE opportunity | Do not replicate |
+| --- | --- | --- | --- | --- |
+| [NetLogo](https://docs.netlogo.org/7.0.4/behaviorspace) / agent modeling | Accessible model authoring, agent/patch inspection, extensive model library; BehaviorSpace supports parameter sweeps, repetitions, statistics, headless export and parallel runs. | A user must author or adapt a model for each study. ORACLE's proposed value is a specified, inspectable artificial-world model and its linked evidence. This is a difference in product scope, not a NetLogo deficiency. | Reproducible starter worlds with transparent policies, checkpoint lineage and an investigation workflow. Current slice has starter worlds and checkpoints only. | NetLogo language, classroom model library and general authoring IDE. |
+| [Mesa](https://mesa.readthedocs.io/stable/overview.html) / Python ABM | Agent sets, grids, staged activation, data collection and batch running. Strong extension surface for researchers. | Mesa is a library, so world semantics, persistence and end-user workflows must be built by an application. | Keep the ORACLE engine as a library and provide curated world domains above it; consider a Mesa adapter after Python upgrade. | Reimplement generic schedulers merely for parity. |
+| [GAMA](https://gama-platform.org/wiki/next/BatchExperiments) / spatial ABM | Multi-scale spatial models, GIS layers, OpenGL displays and parallel batch experiments. | Its flexible GAML model creation is broader than the constrained ORACLE world model. No evidence that ORACLE can match its spatial depth now. | A browser study workbench combining a fixed model, agent trace and reproducible counterfactuals. | Full GAML language or GIS toolset. |
+| [AnyLogic](https://www.anylogic.com/) / commercial multimethod simulation | Agent-based, discrete-event and system-dynamics modeling in one system, industry libraries, GIS and animation. [AnyLogic Online](https://www.anylogic.com/blog/welcome-to-anylogic-online-another-way-to-build-and-use-simulations/) documents cloud experiments, version/scenario management and APIs. | Its broad industrial simulation scope requires substantial model-building expertise. ORACLE can focus on a narrower artificial-civilization research workflow if the model is explicit and validated. | Strongly linked world configuration, observation, historical trace and experiment evidence in one opinionated workflow. | Broad industrial process libraries, solver ecosystem or unsupported claims of superior cloud scale. |
+| [Simio](https://simio.com/planning-scheduling) / process simulation | Discrete-event, risk-aware scheduling and operational digital twins with what-if analysis. | ORACLE's target is synthetic societies and ecological/economic interaction, not operational scheduling. | Treat process dependencies as a later domain model only if a real use case appears. | Production scheduling optimization. |
+| [MATLAB/Simulink](https://www.mathworks.com/products/simulink.html) / dynamic systems | Block-diagram modeling, solvers, automated verification, code generation and traceability for embedded systems. | A ticked agent world does not share the same solver or safety-critical validation requirements. | Borrow measurement discipline: equations, units, assumptions and regression scenarios. | Solver breadth, hardware code generation and certification tooling. |
+| [ParaView/VTK](https://docs.paraview.org/en/latest/UsersGuide/introduction.html) / scientific visualization | Distributed processing/rendering, large datasets, filters, Python scripting and remote visualization. | ORACLE's visualization is a task-specific view of its own world records. Current Canvas map is not a substitute for scientific volume/mesh visualization. | Link each visual mark to the simulation state and metric provenance; export data for specialist tools. | General-purpose distributed visualization pipeline. |
+| [Concordia](https://github.com/google-deepmind/concordia) / generative social agents | Natural-language action and Game Master interaction provide expressive social scenarios. It requires an LLM API and text embedder. | Per-agent LLM use changes cost, repeatability and throughput; ORACLE's baseline policy should remain inspectable and deterministic. | Optional strategic agents or an evidence-backed analyst acting on validated structured queries after the deterministic model is credible. | LLM call on every agent decision or claims that generated narratives are observations. |
+
+## Measurable opportunities
+
+1. **Reproducible investigation.** Record seed, engine/model version, exact snapshot hash, observations and agent decision traces. First slice implements these locally. Future comparisons must run from a shared snapshot with explicit changed parameters and repeated seeds.
+2. **Evidence links.** A chart point should resolve to a metric definition, tick, agents/actions and state. Current UI links values to tick and model definitions; causal analysis and cross-run provenance remain unbuilt.
+3. **Integrated world laws.** Resources and agent needs already interact. Economy, social networks and institutions must earn their place through conserved transfers, defined rules and validation scenarios.
+4. **Usable analytical interface.** Treat the map, agent register, control clock and checkpoint list as views of the same persistent state. Do not duplicate divergent client-side simulation state.
+
+## Capability gates before competitive claims
+
+| Capability | Current ORACLE evidence | Gate for a meaningful comparison |
+| --- | --- | --- |
+| Agent-based execution | Seeded deterministic grid model; 100–100,000 agent core benchmarks in [PERFORMANCE.md](PERFORMANCE.md). | Match agent policy, hardware, observation rate and memory accounting across tools. |
+| Experimentation | Save and restore one timeline; no multi-run statistics. | Repeated-run design with controlled seeds, variance and failed-run reporting. |
+| Geospatial visualization | Abstract 2D sector Canvas. | Real coordinate model, licensed basemap, frame-rate and interaction benchmarks. |
+| Economic/institutional modeling | Not implemented. | Explicit balance equations, constraints and calibrated validation scenarios. |
+| AI analysis | Not implemented. | Structured evidence retrieval, citation audit and hallucination tests. |
+| Production operation | Single local process with SQLite. | Auth, PostgreSQL, workers, backups, load tests and failure recovery drills. |
+
+The near-term competitive target is a reliable, inspectable *workflow for a constrained model*. The existing products above are mature in their own domains; ORACLE has no measured basis to claim general superiority.
+

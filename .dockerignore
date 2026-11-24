@@ -1,0 +1,15 @@
+.git
+.github
+.oracle
+uploads
+.env
+.env.*
+*.db
+*.db-shm
+*.db-wal
+__pycache__
+*.pyc
+ORACLE_Immersif.zip
+ORACLE_Apercu.html
+docs
+tests

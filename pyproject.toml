@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=66"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oracle-simulation-core"
+version = "0.1.0"
+description = "Deterministic first-slice simulation engine for ORACLE"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools]
+package-dir = {"" = "packages/simulation_core"}
+
+[tool.setuptools.packages.find]
+where = ["packages/simulation_core"]
+

@@ -1,0 +1,50 @@
+{
+  "population": 500,
+  "ticks_per_repetition": 10,
+  "repetitions": 3,
+  "generation_ms": 34.83,
+  "tick_median_ms": 48.5,
+  "snapshot_ms": 80.21,
+  "slowest_tick_ms": 175.49,
+  "world_response_bytes": 261085,
+  "database_file_bytes_after_snapshot": 3244032,
+  "scope": "WorldService + SQLite serialization/transaction; no browser or HTTP transport",
+  "samples": [
+    {
+      "population": 500,
+      "ticks": 10,
+      "generation_ms": 34.83,
+      "tick_median_ms": 48.5,
+      "tick_max_ms": 119.03,
+      "snapshot_ms": 80.21,
+      "world_response_bytes": 261085,
+      "database_file_bytes_after_snapshot": 3244032,
+      "snapshot_digest_prefix": "f3f0199215db",
+      "scope": "WorldService + SQLite serialization/transaction; no browser or HTTP transport"
+    },
+    {
+      "population": 500,
+      "ticks": 10,
+      "generation_ms": 23.39,
+      "tick_median_ms": 47.21,
+      "tick_max_ms": 135.41,
+      "snapshot_ms": 146.87,
+      "world_response_bytes": 261085,
+      "database_file_bytes_after_snapshot": 3244032,
+      "snapshot_digest_prefix": "1a31d0280906",
+      "scope": "WorldService + SQLite serialization/transaction; no browser or HTTP transport"
+    },
+    {
+      "population": 500,
+      "ticks": 10,
+      "generation_ms": 44.47,
+      "tick_median_ms": 54.75,
+      "tick_max_ms": 175.49,
+      "snapshot_ms": 77.13,
+      "world_response_bytes": 261085,
+      "database_file_bytes_after_snapshot": 3244032,
+      "snapshot_digest_prefix": "d9895ae0f0be",
+      "scope": "WorldService + SQLite serialization/transaction; no browser or HTTP transport"
+    }
+  ]
+}

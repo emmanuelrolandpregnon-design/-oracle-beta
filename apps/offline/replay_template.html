@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1017">
+  <title>ORACLE — Relecture autonome</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0a1017;--side:#0e1720;--panel:#121c26;--panel2:#17242e;--line:#293944;--text:#e9f0ef;--muted:#9badb2;--quiet:#71858d;--cyan:#58ddd2;--blue:#81bce9;--amber:#e4bb80;--red:#e38e82;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:Inter,"Segoe UI",Arial,sans-serif}
+    *{box-sizing:border-box}html,body{margin:0;min-width:320px}body{background:var(--bg);color:var(--text);font:14px/1.45 var(--sans);-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+    .shell{max-width:1510px;margin:auto}.bar{height:67px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;background:#0d151e}.brand{display:flex;gap:11px;align-items:center;font-size:18px;font-weight:790;letter-spacing:.13em}.mark{width:27px;height:27px;border:1px solid var(--cyan);border-radius:5px;display:grid;place-items:center;color:var(--cyan);font:700 15px var(--mono)}.brand small{display:block;color:var(--quiet);font:600 8px/1.8 var(--mono);letter-spacing:.18em}.bar-tag{font:600 10px var(--mono);letter-spacing:.09em;color:var(--cyan);border:1px solid #31595b;background:#14292d;padding:7px 9px;border-radius:4px}
+    main{padding:28px 24px 48px}.eyebrow{font:600 10px var(--mono);letter-spacing:.15em;color:var(--cyan)}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.045em;margin:7px 0 6px;font-weight:680}.intro{color:var(--muted);font-size:12px;max-width:780px;margin:0 0 21px}.intro strong{color:var(--text)}.rule{height:1px;background:var(--line)}
+    .control{border:1px solid var(--line);border-radius:6px;background:var(--panel);display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 13px;margin:19px 0 16px}.btn{height:34px;padding:0 12px;color:var(--text);background:var(--panel2);border:1px solid #3b4e59;border-radius:4px;font-size:11px;font-weight:650}.btn:hover{border-color:#65989b}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#0b282b;font-weight:780}.btn.primary:hover{background:#82efe4}.btn:disabled{opacity:.45;cursor:not-allowed}.time-range{flex:1;min-width:125px;accent-color:var(--cyan)}.clock{font:600 13px var(--mono);color:var(--cyan);white-space:nowrap}.control label{color:var(--quiet);font:600 9px var(--mono);letter-spacing:.1em}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:14px 15px;min-width:0}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{font:540 clamp(20px,2.2vw,27px) var(--mono);display:block;margin:7px 0 2px;letter-spacing:-.05em}.metric small{color:var(--quiet);font:9px var(--mono)}
+    .grid{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:16px}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}.panel-head{min-height:53px;border-bottom:1px solid var(--line);padding:10px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head h2{font-size:12px;margin:0;font-weight:700}.panel-head p{font:9px var(--mono);color:var(--quiet);margin:4px 0 0}.tabs{display:flex;gap:2px;background:#0e1821;padding:3px;border:1px solid var(--line);border-radius:4px}.tab{border:0;background:transparent;color:var(--muted);font:600 10px var(--mono);padding:6px 8px;border-radius:3px}.tab[aria-pressed=true]{background:var(--cyan);color:#0b292c}
+    .map-wrap{background:#0c2530;position:relative;overflow:hidden}.map-wrap svg{display:block;width:100%;height:auto;max-height:570px}.map-wrap .tile{cursor:crosshair}.map-wrap .agent-dot{cursor:pointer}.map-wrap .tile:hover{stroke:#e7f2df;stroke-width:1.4}.map-overlay{position:absolute;top:11px;left:14px;color:#d6eee9;font:600 10px var(--mono);letter-spacing:.1em;text-shadow:0 1px 7px #07141b;pointer-events:none}.map-zoom{position:absolute;right:10px;top:10px;display:flex;gap:4px}.map-zoom button{width:28px;height:28px;padding:0;border:1px solid #48616b;background:#10242d;color:var(--text);border-radius:3px}.map-foot{border-top:1px solid var(--line);padding:10px 15px;display:flex;gap:14px;flex-wrap:wrap;color:var(--quiet);font:9px var(--mono)}.swatch{width:7px;height:7px;display:inline-block;margin-right:5px;border-radius:1px;background:var(--color)}.map-note{padding:10px 15px;border-top:1px solid var(--line);color:var(--quiet);font:10px/1.5 var(--mono)}
+    .inspector-body{padding:16px}.avatar{width:43px;height:43px;border:1px solid #4b777a;background:#1d3f42;color:var(--cyan);display:grid;place-items:center;border-radius:5px;font:700 16px var(--mono);margin-bottom:12px}.inspector-name{font-size:18px;font-weight:700;margin:0 0 4px}.inspector-id{color:var(--quiet);font:10px var(--mono);margin:0 0 18px}.section-label{color:var(--quiet);font:650 9px var(--mono);letter-spacing:.11em;margin:17px 0 8px;text-transform:uppercase}.kv{border-top:1px solid #23333d;display:flex;justify-content:space-between;gap:8px;padding:9px 0;font-size:11px;color:var(--muted)}.kv strong{font:650 10px var(--mono);color:var(--text)}.reason{border-left:2px solid var(--cyan);padding:8px 0 8px 11px;color:#b9ced0;font-size:11px;line-height:1.6;background:#15272c}.empty{color:var(--quiet);font-size:11px;line-height:1.5}
+    .lower{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);gap:16px;margin-top:16px}.chart-body{padding:16px}.chart-legend{display:flex;gap:18px;color:var(--muted);font:10px var(--mono);margin-bottom:11px}.chart-body svg{width:100%;height:185px;display:block}.chart-foot{color:var(--quiet);font:10px/1.5 var(--mono);padding:10px 15px;border-top:1px solid var(--line)}.event-list{padding:5px 15px;max-height:245px;overflow:auto}.event{border-bottom:1px solid #24343d;padding:10px 0;display:grid;grid-template-columns:53px 1fr;gap:10px}.event:last-child{border:0}.event time{color:var(--cyan);font:9px var(--mono)}.event p{color:#afc1c4;font-size:10px;line-height:1.5;margin:0}
+    .register{margin-top:16px}.register-tools{display:flex;gap:9px;align-items:center;padding:12px 15px}.register-tools input{background:#0d1720;border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:4px;flex:1;min-width:0;font-size:11px}.register-tools span{color:var(--quiet);font:10px var(--mono)}.table-scroll{overflow:auto;max-height:320px}table{border-collapse:collapse;width:100%;min-width:620px}th{position:sticky;top:0;background:#16222c;color:var(--quiet);font:600 9px var(--mono);text-align:left;padding:10px 13px;letter-spacing:.08em}td{border-top:1px solid #23323c;padding:10px 13px;color:#bdcbcc;font-size:10px;white-space:nowrap}tbody tr{cursor:pointer}tbody tr:hover,tbody tr.active{background:#1b373b}td:first-child{color:var(--text);font-weight:650}.warn{color:var(--amber)}
+    footer{margin-top:25px;color:var(--quiet);font:10px/1.6 var(--mono)}footer strong{color:var(--text)}.status{display:inline-flex;align-items:center;gap:6px;color:var(--cyan);font:10px var(--mono)}.status:before{content:"";width:6px;height:6px;background:var(--cyan);border-radius:50%}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}.inspector-body{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.inspector-body .identity{grid-row:span 5}.lower{grid-template-columns:1fr 1fr}}
+    @media(max-width:650px){.bar{height:59px;padding:0 14px}.bar-tag{font-size:8px;padding:5px}.brand{font-size:15px}main{padding:19px 13px 35px}.intro{font-size:11px}.metrics{grid-template-columns:1fr 1fr;gap:8px}.metric{padding:10px}.metric strong{font-size:22px}.control{gap:7px}.time-range{order:2;flex-basis:100%;min-width:100%}.clock{margin-left:auto}.tabs{overflow:auto}.tab{font-size:9px;padding:6px}.lower{grid-template-columns:1fr}.inspector-body{display:block}.map-foot{gap:8px 12px}.map-wrap svg{max-height:none}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="bar"><div class="brand"><span class="mark">◇</span><span>ORACLE<small>WORLD SYSTEMS</small></span></div><div class="bar-tag">ARCHIVE AUTONOME · HORS LIGNE</div></header>
+  <main>
+    <div class="eyebrow">MONDE 01 / GRAINE 41027 / MODÈLE SURVIVAL-GRID-1</div>
+    <h1>Bassin de Kestrel</h1>
+    <p class="intro"><strong>Une vraie simulation enregistrée.</strong> Cette page autonome contient 41 états calculés par le moteur Python d’ORACLE. Vous pouvez parcourir les ticks, la carte, les mesures et les décisions des agents sans serveur. La création de mondes et l’exécution de nouvelles simulations nécessitent l’application complète.</p>
+    <div class="rule"></div>
+    <section class="control" aria-label="Lecture de la simulation enregistrée">
+      <button class="btn primary" id="play" type="button">▶ Lecture</button>
+      <button class="btn" id="step" type="button">Pas +1</button>
+      <label for="tick-slider">TICK ENREGISTRÉ</label>
+      <input class="time-range" id="tick-slider" type="range" min="0" max="40" value="18">
+      <strong class="clock" id="tick-label">TX 0018 / 0040</strong>
+      <button class="btn" id="reset" type="button">Revenir à 18</button>
+    </section>
+    <section class="metrics" aria-label="Mesures réelles">
+      <div class="metric"><span>Population vivante</span><strong id="population">__POPULATION__</strong><small>AGENTS · FIN DU TICK</small></div>
+      <div class="metric"><span>Réserve alimentaire</span><strong id="food-stock">__FOOD_STOCK__</strong><small>UNITÉS ABSTRAITES</small></div>
+      <div class="metric"><span>Réserve d’eau</span><strong id="water-stock">__WATER_STOCK__</strong><small>UNITÉS ABSTRAITES</small></div>
+      <div class="metric"><span>Agents en difficulté</span><strong id="stressed">__STRESSED__</strong><small>FAIM OU SOIF ≥ 70</small></div>
+    </section>
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Géographie et population</h2><p>GRILLE 2D · 48 × 32 SECTEURS</p></div><div class="tabs" role="group" aria-label="Couche de la carte"><button class="tab" data-layer="terrain" aria-pressed="true">Terrain</button><button class="tab" data-layer="food" aria-pressed="false">Nourriture</button><button class="tab" data-layer="water" aria-pressed="false">Eau</button><button class="tab" data-layer="population" aria-pressed="false">Population</button></div></div>
+        <div class="map-wrap"><div class="map-overlay">◉ BASIN / <span id="layer-name">TERRAIN</span></div><div class="map-zoom"><button id="zoom-in" type="button" aria-label="Zoom avant">+</button><button id="zoom-out" type="button" aria-label="Zoom arrière">−</button></div><svg id="map" viewBox="0 0 960 640" role="img" aria-label="Carte des secteurs, ressources et agents"><g id="map-inner">__STATIC_MAP__</g></svg></div>
+        <div class="map-foot" id="map-legend"><span><i class="swatch" style="--color:#305d4d"></i>Forêt</span><span><i class="swatch" style="--color:#587359"></i>Prairie</span><span><i class="swatch" style="--color:#3f7a83"></i>Rivière</span><span><i class="swatch" style="--color:#747565"></i>Relief</span></div>
+        <div class="map-note">Chaque case est un secteur du modèle. Sélectionnez un secteur ou un point d’agent pour voir son état au tick choisi.</div>
+      </section>
+      <aside class="panel"><div class="panel-head"><div><h2>Inspection</h2><p>ÉTAT ET DÉCISIONS OBSERVÉS</p></div><span class="status">ENREGISTRÉ</span></div><div class="inspector-body" id="inspector">__STATIC_INSPECTOR__</div></aside>
+    </div>
+    <div class="lower">
+      <section class="panel"><div class="panel-head"><div><h2>Évolution des ressources</h2><p>MESURES EN FIN DE TICK · 0 → <span id="chart-tick">18</span></p></div></div><div class="chart-body"><div class="chart-legend"><span><i class="swatch" style="--color:#e4bb80"></i>Nourriture</span><span><i class="swatch" style="--color:#81bce9"></i>Eau</span></div><svg id="chart" viewBox="0 0 620 180" role="img" aria-label="Stocks de nourriture et d’eau enregistrés">__STATIC_CHART__</svg></div><div class="chart-foot">Somme des stocks dans les secteurs terrestres. Source : état réel du modèle après les décisions des agents.</div></section>
+      <section class="panel"><div class="panel-head"><div><h2>Journal d’événements</h2><p>ÉVÉNEMENTS OBSERVÉS JUSQU’AU TICK</p></div></div><div class="event-list" id="events">__STATIC_EVENTS__</div></section>
+    </div>
+    <section class="panel register"><div class="panel-head"><div><h2>Registre des agents</h2><p>DÉCISIONS ET BESOINS INSPECTABLES</p></div><span class="status" id="agent-total">120 AGENTS</span></div><div class="register-tools"><input id="agent-search" type="search" placeholder="Rechercher un agent ou un identifiant…" aria-label="Rechercher un agent"><span>CLIQUEZ SUR UNE LIGNE</span></div><div class="table-scroll"><table><thead><tr><th>Agent</th><th>Secteur</th><th>Objectif</th><th>Énergie</th><th>Faim</th><th>Soif</th><th>Action</th></tr></thead><tbody id="agent-rows">__STATIC_AGENT_ROWS__</tbody></table></div></section>
+    <footer><strong>ORACLE · ARCHIVE DE DÉMONSTRATION</strong><br>États calculés avec la graine 41027 et le modèle survival-grid-1. Relecture locale, sans requête réseau ni données inventées. <span id="runtime-note">Si les commandes ne répondent pas dans votre lecteur de fichiers, l’état initial reste affiché.</span></footer>
+  </main>
+</div>
+<script type="application/json" id="oracle-data">__DATA__</script>
+<script>
+(() => {
+  "use strict";
+  const data = JSON.parse(document.getElementById("oracle-data").textContent);
+  const byId = id => document.getElementById(id);
+  const fmt = value => new Intl.NumberFormat("fr-FR").format(value);
+  const escape = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const palette = {sea:"#102c37",mountain:"#858982",highland:"#747565",river:"#3f7a83",forest:"#305d4d",dryland:"#836e52",grassland:"#587359"};
+  let tick = 18, layer = "terrain", agentIndex = 0, sectorIndex = null, timer = null, zoom = 1;
+  const cells = [...document.querySelectorAll("#map .tile")];
+  const maxTick = data.frames.length - 1;
+  function frame(){return data.frames[tick]}
+  function agentObject(index){
+    const raw = frame().agents[index];
+    return {id:data.agents[index][0],name:data.agents[index][1],x:raw[0],y:raw[1],alive:raw[2],energy:raw[3],hunger:raw[4],thirst:raw[5],food:raw[6],water:raw[7],goal:raw[8],action:raw[9],reason:raw[10]};
+  }
+  function chart(){
+    const rows = data.frames.slice(0,tick+1).map(f=>f.metric);
+    if(rows.length<2)return '<text x="26" y="88" fill="#71858d" font-size="12">Lancez la lecture pour afficher l’évolution.</text>';
+    const values=rows.flatMap(r=>[r.food_stock,r.water_stock]);
+    const minimum=Math.min(...values),maximum=Math.max(...values),padding=Math.max(1,(maximum-minimum)*.15),lo=Math.max(0,minimum-padding),hi=maximum+padding;
+    const x=i=>44+i*560/(rows.length-1),y=v=>8+(hi-v)*139/(hi-lo);
+    const lines=[0,1,2,3].map(i=>{let yy=8+i*139/3,value=hi-i*(hi-lo)/3;return '<line x1="44" x2="606" y1="'+yy+'" y2="'+yy+'" stroke="#2c3b44" stroke-dasharray="3 5"/><text x="38" y="'+(yy+3)+'" text-anchor="end" fill="#71858d" font-size="9" font-family="monospace">'+fmt(Math.round(value))+'</text>'}).join("");
+    const path=(key,color)=>'<path d="'+rows.map((r,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(r[key]).toFixed(2)).join(" ")+'" fill="none" stroke="'+color+'" stroke-width="2"/>';
+    return lines+path("food_stock","#e4bb80")+path("water_stock","#81bce9")+'<text x="44" y="173" fill="#71858d" font-size="9" font-family="monospace">TX 0000</text><text x="606" y="173" text-anchor="end" fill="#71858d" font-size="9" font-family="monospace">TX '+String(tick).padStart(4,"0")+'</text>';
+  }
+  function inspector(){
+    if(sectorIndex!==null){
+      const tile=data.tiles[sectorIndex],x=sectorIndex%data.width,y=Math.floor(sectorIndex/data.width);
+      const occupants=frame().agents.map((raw,i)=>({raw,i})).filter(v=>v.raw[2]&&v.raw[0]===x&&v.raw[1]===y);
+      byId("inspector").innerHTML='<div class="identity"><div class="avatar">⌖</div><h3 class="inspector-name">Secteur '+String(x).padStart(2,"0")+':'+String(y).padStart(2,"0")+'</h3><p class="inspector-id">'+escape(tile[0].toUpperCase())+'</p></div><div class="section-label">Ressources du secteur</div><div class="kv"><span>Nourriture</span><strong>'+frame().food[sectorIndex]+' / '+tile[1]+'</strong></div><div class="kv"><span>Eau</span><strong>'+frame().water[sectorIndex]+' / '+tile[2]+'</strong></div><div class="section-label">Population présente</div><div class="reason">'+occupants.length+' agent'+(occupants.length>1?'s':'')+' vivant'+(occupants.length>1?'s':'')+' à ce tick.</div>'+occupants.slice(0,5).map(v=>'<button class="btn" style="margin:7px 5px 0 0" data-open-agent="'+v.i+'">'+escape(data.agents[v.i][1])+'</button>').join("");
+      return;
+    }
+    const a=agentObject(agentIndex);
+    const previous=[];
+    for(let index=tick;index>=Math.max(0,tick-3);index--){
+      const raw=data.frames[index].agents[agentIndex];
+      if(index>0)previous.push('<div class="kv"><span>TX '+String(index).padStart(4,"0")+' · '+escape(raw[9])+'</span><strong>'+escape(raw[10]||"")+'</strong></div>');
+    }
+    byId("inspector").innerHTML='<div class="identity"><div class="avatar">'+escape(a.name.split(" ").map(p=>p[0]).join(""))+'</div><h3 class="inspector-name">'+escape(a.name)+'</h3><p class="inspector-id">'+escape(a.id)+' · SECTEUR '+String(a.x).padStart(2,"0")+':'+String(a.y).padStart(2,"0")+' · '+(a.alive?"VIVANT":"DÉCÉDÉ")+'</p></div><div class="section-label">Objectif actuel</div><div class="reason">'+escape(a.goal)+'</div><div class="section-label">État interne · échelle 0–100</div><div class="kv"><span>Énergie</span><strong>'+a.energy+'</strong></div><div class="kv"><span>Faim</span><strong>'+a.hunger+'</strong></div><div class="kv"><span>Soif</span><strong>'+a.thirst+'</strong></div><div class="section-label">Réserves transportées</div><div class="kv"><span>Nourriture / eau</span><strong>'+a.food+' / '+a.water+'</strong></div><div class="section-label">Décisions enregistrées</div>'+previous.join("");
+  }
+  function eventList(){
+    const events=data.events.filter(e=>e.tick<=tick).slice(-5).reverse();
+    byId("events").innerHTML=events.map(e=>'<div class="event"><time>TX '+String(e.tick).padStart(4,"0")+'</time><p>'+escape(e.message)+'</p></div>').join("")||'<p class="empty">Aucun événement enregistré.</p>';
+  }
+  function table(){
+    const query=byId("agent-search").value.trim().toLowerCase();
+    let matches=frame().agents.map((_,i)=>agentObject(i)).filter(a=>a.name.toLowerCase().includes(query)||a.id.includes(query));
+    byId("agent-total").textContent=matches.length+" AGENTS";
+    byId("agent-rows").innerHTML=matches.slice(0,60).map(a=>'<tr data-agent="'+Number(a.id.slice(3))-1+'" class="'+(a.id===data.agents[agentIndex][0]&&sectorIndex===null?"active":"")+'"><td>'+escape(a.name)+'</td><td>'+String(a.x).padStart(2,"0")+':'+String(a.y).padStart(2,"0")+'</td><td>'+escape(a.alive?a.goal:"Décédé")+'</td><td>'+a.energy+'</td><td class="'+(a.hunger>=70?"warn":"")+'">'+a.hunger+'</td><td class="'+(a.thirst>=70?"warn":"")+'">'+a.thirst+'</td><td>'+escape(a.action)+'</td></tr>').join("")||'<tr><td colspan="7">Aucun agent correspondant.</td></tr>';
+  }
+  function map(){
+    const f=frame(),density=new Map();
+    f.agents.forEach(a=>{if(a[2]){let i=a[1]*data.width+a[0];density.set(i,(density.get(i)||0)+1)}});
+    const maxDensity=Math.max(1,...density.values());
+    cells.forEach((cell,i)=>{
+      const tile=data.tiles[i];
+      let fill=palette[tile[0]];
+      if(tile[0]!=="sea"&&layer!=="terrain"){
+        const value=layer==="food"?f.food[i]/Math.max(1,tile[1]):layer==="water"?f.water[i]/Math.max(1,tile[2]):Math.sqrt((density.get(i)||0)/maxDensity);
+        const base=[27,45,51],peak=layer==="food"?[228,187,128]:layer==="water"?[129,188,233]:[238,205,163];
+        fill="rgb("+base.map((n,k)=>Math.round(n+(peak[k]-n)*value)).join(",")+")";
+      }
+      cell.setAttribute("fill",fill);
+      cell.setAttribute("stroke",sectorIndex===i?"#fff1b9":"none");
+      cell.setAttribute("stroke-width",sectorIndex===i?"2":"0");
+    });
+    byId("agent-points").innerHTML=f.agents.map((a,i)=>a[2]?'<circle class="agent-dot" data-agent="'+i+'" cx="'+(a[0]*20+10)+'" cy="'+(a[1]*20+10)+'" r="'+(i===agentIndex&&sectorIndex===null?4:2.2)+'" fill="'+(i===agentIndex&&sectorIndex===null?"#fff4ba":"#e5f6e5")+'" opacity=".9"/>':"").join("");
+    byId("layer-name").textContent={terrain:"TERRAIN",food:"NOURRITURE",water:"EAU",population:"POPULATION"}[layer];
+    byId("map-legend").innerHTML=layer==="terrain"?'<span><i class="swatch" style="--color:#305d4d"></i>Forêt</span><span><i class="swatch" style="--color:#587359"></i>Prairie</span><span><i class="swatch" style="--color:#3f7a83"></i>Rivière</span><span><i class="swatch" style="--color:#747565"></i>Relief</span>':'<span><i class="swatch" style="--color:#263941"></i>Faible</span><span><i class="swatch" style="--color:'+({food:"#e4bb80",water:"#81bce9",population:"#edcba2"}[layer])+'"></i>Élevé</span><span>'+(layer==="population"?"AGENTS VIVANTS / SECTEUR":"PART DE LA CAPACITÉ LOCALE")+'</span>';
+  }
+  function render(){
+    const f=frame(),m=f.metric;
+    byId("tick-slider").value=tick;
+    byId("tick-label").textContent="TX "+String(tick).padStart(4,"0")+" / "+String(maxTick).padStart(4,"0");
+    byId("population").textContent=fmt(m.population);
+    byId("food-stock").textContent=fmt(m.food_stock);
+    byId("water-stock").textContent=fmt(m.water_stock);
+    byId("stressed").textContent=fmt(m.stressed_agents);
+    byId("chart-tick").textContent=tick;
+    byId("chart").innerHTML=chart();
+    byId("step").disabled=tick>=maxTick;
+    map();inspector();eventList();table();
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null}byId("play").textContent="▶ Lecture"}
+  byId("play").addEventListener("click",()=>{
+    if(timer){stop();return}
+    if(tick>=maxTick)tick=0;
+    byId("play").textContent="Ⅱ Pause";
+    timer=setInterval(()=>{if(tick<maxTick){tick++;render()}else stop()},650);
+    render();
+  });
+  byId("step").addEventListener("click",()=>{stop();tick=Math.min(maxTick,tick+1);render()});
+  byId("reset").addEventListener("click",()=>{stop();tick=18;render()});
+  byId("tick-slider").addEventListener("input",e=>{stop();tick=Number(e.target.value);render()});
+  byId("agent-search").addEventListener("input",table);
+  document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{layer=button.dataset.layer;document.querySelectorAll(".tab").forEach(tab=>tab.setAttribute("aria-pressed",String(tab===button)));map()}));
+  byId("map").addEventListener("click",e=>{const target=e.target.closest("[data-agent],[data-index]");if(!target)return;if(target.dataset.agent){agentIndex=Number(target.dataset.agent);sectorIndex=null}else{sectorIndex=Number(target.dataset.index)}map();inspector();table()});
+  byId("agent-rows").addEventListener("click",e=>{const row=e.target.closest("[data-agent]");if(!row)return;agentIndex=Number(row.dataset.agent);sectorIndex=null;map();inspector();table();byId("inspector").scrollIntoView({behavior:"smooth",block:"nearest"})});
+  byId("inspector").addEventListener("click",e=>{const button=e.target.closest("[data-open-agent]");if(!button)return;agentIndex=Number(button.dataset.openAgent);sectorIndex=null;map();inspector();table()});
+  byId("zoom-in").addEventListener("click",()=>{zoom=Math.min(2.5,zoom+.25);byId("map-inner").setAttribute("transform","translate("+((1-zoom)*480)+" "+((1-zoom)*320)+") scale("+zoom+")")});
+  byId("zoom-out").addEventListener("click",()=>{zoom=Math.max(1,zoom-.25);byId("map-inner").setAttribute("transform","translate("+((1-zoom)*480)+" "+((1-zoom)*320)+") scale("+zoom+")")});
+  byId("runtime-note").textContent="Commandes de lecture disponibles dans cette archive.";
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070d15">
+  <meta name="description" content="ORACLE : une relecture immersive d’un monde artificiel réellement simulé.">
+  <title>ORACLE — Kestrel Basin</title>
+  <style>__CSS__</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <div><strong>ORACLE<span class="brand-dot">.</span></strong><small>LIVING WORLD ENGINE</small></div>
+      </div>
+      <div class="top-meta"><span class="top-meta-line"></span><span>EXPÉRIENCE 001</span><span class="top-meta-sep">/</span><strong>KESTREL BASIN</strong></div>
+      <div class="top-status"><span class="status-led"></span><span>ARCHIVE CALCULÉE</span></div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero" aria-label="Exploration du monde">
+        <canvas id="world-canvas" tabindex="0" role="img" aria-label="Monde de Kestrel en relief. Glissez pour déplacer la caméra, utilisez la molette ou deux doigts pour zoomer et touchez un agent pour l’inspecter."></canvas>
+        <svg class="fallback-map" id="fallback-map" viewBox="0 0 960 640" aria-label="Carte réelle au tick 18">__FALLBACK_MAP__</svg>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="kicker"><span class="kicker-line"></span> SIMULATION / MONDE 01 <span class="kicker-line"></span></div>
+          <h1>KESTREL<br><span>BASIN</span></h1>
+          <p>Un monde miniature, observé à partir des décisions réelles de ses agents.</p>
+          <div class="hero-tags"><span>GRAINE <b>41027</b></span><span>MODÈLE <b>SURVIVAL-GRID-1</b></span></div>
+        </div>
+        <div class="scene-badge"><span class="scene-badge-ring"></span><div><small>ÉTAT ENREGISTRÉ</small><strong id="scene-tick">TICK 0018</strong></div></div>
+        <div class="focus-card" id="focus-card">
+          <span class="focus-kicker">ENTITÉ SUIVIE / 001</span>
+          <strong id="focus-name">__INITIAL_AGENT_NAME__</strong>
+          <span id="focus-reason">__INITIAL_AGENT_REASON__</span>
+          <button id="focus-open" type="button">VOIR LA FICHE <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="layer-controls" role="group" aria-label="Couche du monde">
+          <span class="vertical-label">COUCHES</span>
+          <button class="layer-button active" data-layer="terrain" aria-pressed="true" type="button"><span class="layer-icon terrain-icon"></span><span>Relief</span></button>
+          <button class="layer-button" data-layer="food" aria-pressed="false" type="button"><span class="layer-icon food-icon"></span><span>Nourriture</span></button>
+          <button class="layer-button" data-layer="water" aria-pressed="false" type="button"><span class="layer-icon water-icon"></span><span>Eau</span></button>
+          <button class="layer-button" data-layer="population" aria-pressed="false" type="button"><span class="layer-icon population-icon"></span><span>Population</span></button>
+        </div>
+        <div class="camera-controls" role="group" aria-label="Caméra">
+          <button id="view-relief" class="camera-button active" type="button" aria-pressed="true">◈ <span>RELIEF</span></button>
+          <button id="view-flat" class="camera-button" type="button" aria-pressed="false">▦ <span>PLAN</span></button>
+          <button id="follow" class="camera-button" type="button" aria-pressed="false">◎ <span>SUIVRE</span></button>
+          <button id="zoom-in" class="camera-button square" type="button" aria-label="Zoom avant">+</button>
+          <button id="zoom-out" class="camera-button square" type="button" aria-label="Zoom arrière">−</button>
+        </div>
+        <div class="map-hint">GLISSER POUR EXPLORER <span>·</span> TOUCHER UN AGENT <span>·</span> PINCER POUR ZOOMER</div>
+        <a class="scroll-cue" href="#metrics-section">↓ EXPLORER LES DONNÉES</a>
+        <div class="scene-footer">
+          <div class="transport">
+            <button id="play" class="play-button" type="button" aria-label="Lancer la lecture">▶</button>
+            <button id="step" class="step-button" type="button" aria-label="Avancer d’un tick">▶│</button>
+            <div class="transport-divider"></div>
+            <span class="transport-label">TEMPS SIMULÉ</span>
+            <input type="range" id="timeline" min="0" max="40" value="18" aria-label="Tick enregistré">
+            <strong id="timeline-tick">0018 <span>/ 0040</span></strong>
+            <select id="speed" aria-label="Vitesse de lecture"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+          </div>
+          <div class="timeline-events" id="timeline-events" aria-label="Événements enregistrés"></div>
+        </div>
+      </section>
+
+      <section class="settlement-strip" aria-label="Déplacement vers les villes">
+        <div><span class="eyebrow">NAVIGATION SPATIALE</span><h2>Suivre le monde, de près.</h2></div>
+        <div class="settlement-buttons" id="settlement-buttons"></div>
+      </section>
+
+      <section class="metrics" id="metrics-section" aria-label="Mesures du monde">
+        <div class="metric"><span>01 / POPULATION VIVANTE</span><strong id="metric-pop">__INITIAL_POPULATION__</strong><small>AGENTS À CE TICK</small><i class="metric-bar cyan"></i></div>
+        <div class="metric"><span>02 / RÉSERVES DE NOURRITURE</span><strong id="metric-food">__INITIAL_FOOD__</strong><small>UNITÉS ABSTRAITES</small><i class="metric-bar amber"></i></div>
+        <div class="metric"><span>03 / RÉSERVES D’EAU</span><strong id="metric-water">__INITIAL_WATER__</strong><small>UNITÉS ABSTRAITES</small><i class="metric-bar blue"></i></div>
+        <div class="metric"><span>04 / ÉNERGIE MOYENNE</span><strong id="metric-energy">__INITIAL_ENERGY__</strong><small>POINTS DU MODÈLE / 100</small><i class="metric-bar green"></i></div>
+        <div class="metric"><span>05 / AGENTS EN DIFFICULTÉ</span><strong id="metric-stress">__INITIAL_STRESS__</strong><small>FAIM OU SOIF ≥ 70</small><i class="metric-bar red"></i></div>
+      </section>
+
+      <div class="content-grid">
+        <section class="module trajectory">
+          <div class="module-head"><div><span class="eyebrow">ANALYSE / 001</span><h2>Évolution des ressources</h2></div><span class="module-meta">UNITÉS DU MODÈLE · TX 0–<span id="chart-tick">18</span></span></div>
+          <div class="chart-legend"><span><i class="legend-dot amber"></i>Nourriture</span><span><i class="legend-dot blue"></i>Eau</span></div>
+          <svg id="chart" viewBox="0 0 620 180" aria-label="Courbes des réserves calculées">__INITIAL_CHART__</svg>
+          <p class="module-note">Chaque point est une mesure enregistrée en fin de tick. Le mouvement entre deux points est uniquement une transition visuelle.</p>
+        </section>
+        <section class="module inspector-module" id="inspector-module">
+          <div class="module-head"><div><span class="eyebrow">OBSERVATOIRE / 002</span><h2>Fiche de l’agent</h2></div><span class="module-meta">DÉCISIONS INSPECTABLES</span></div>
+          <div id="inspector">__INITIAL_INSPECTOR__</div>
+        </section>
+      </div>
+
+      <div class="content-grid secondary">
+        <section class="module register">
+          <div class="module-head"><div><span class="eyebrow">POPULATION / 003</span><h2>Registre des agents</h2></div><span class="module-meta" id="agent-count">120 INDIVIDUS</span></div>
+          <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="agent-search" type="search" placeholder="Rechercher un nom ou un identifiant…" aria-label="Rechercher un agent"></div>
+          <div class="table-scroll"><table><thead><tr><th>AGENT</th><th>SECTEUR</th><th>OBJECTIF</th><th>ÉNERGIE</th><th>FAIM</th><th>SOIF</th><th>ACTION</th></tr></thead><tbody id="agent-rows"><tr><td>__INITIAL_AGENT_NAME__</td><td>—</td><td>Voir la relecture</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+        </section>
+        <section class="module journal">
+          <div class="module-head"><div><span class="eyebrow">HISTOIRE / 004</span><h2>Événements observés</h2></div><span class="module-meta">JUSQU’AU TICK ACTUEL</span></div>
+          <div id="events">__INITIAL_EVENTS__</div>
+        </section>
+      </div>
+
+      <footer><div class="footer-mark">ORACLE<span>.</span></div><p>Relecture autonome de 41 états effectivement produits par le moteur Python, graine 41027. Les positions animées entre deux ticks sont une interpolation visuelle. La création de mondes, la sauvegarde et les nouvelles simulations nécessitent l’application serveur.</p><span>MODÈLE 0.1 / DONNÉES RÉELLES</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="event-toast" role="status" aria-live="polite"></div>
+  <script type="application/json" id="oracle-data">__DATA__</script>
+  <script>__JS__</script>
+</body>
+</html>

@@ -4,10 +4,11 @@ WORKDIR /opt/oracle
 
 RUN groupadd --system oracle && useradd --system --gid oracle --uid 10001 --no-create-home oracle
 
-COPY bundle/ /tmp/oracle-bundle/
-RUN cat /tmp/oracle-bundle/part* | base64 -d > /tmp/oracle-runtime.tar.gz \
-    && tar -xzf /tmp/oracle-runtime.tar.gz -C /opt/oracle \
-    && rm -rf /tmp/oracle-bundle /tmp/oracle-runtime.tar.gz
+COPY apps/api apps/api
+COPY apps/web apps/web
+COPY packages/simulation_core packages/simulation_core
+COPY scripts/run_beta.py scripts/run_beta.py
+COPY ORACLE_Immersif.html ORACLE_Immersif.html
 
 ENV PYTHONPATH=/opt/oracle/packages/simulation_core:/opt/oracle \
     PYTHONUNBUFFERED=1
