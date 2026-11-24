@@ -1,0 +1,44 @@
+name: Import ORACLE source archive
+
+on:
+  push:
+    paths:
+      - "oracle-beta-upload.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Recover and extract source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f oracle-beta-upload.zip
+          mkdir -p /tmp/oracle-recovered /tmp/oracle-source
+          zip -FF oracle-beta-upload.zip --out /tmp/oracle-recovered/source.zip
+          unzip -oq /tmp/oracle-recovered/source.zip -d /tmp/oracle-source
+          test -f /tmp/oracle-source/Dockerfile
+          test -f /tmp/oracle-source/scripts/run_beta.py
+          test -f /tmp/oracle-source/docs/DEPLOYMENT_BETA.md
+          cp -a /tmp/oracle-source/. .
+          rm -f oracle-beta-upload.zip
+
+      - name: Commit imported source
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Import recovered ORACLE beta source"
+            git push
+          fi
