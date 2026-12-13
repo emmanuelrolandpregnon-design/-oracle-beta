@@ -1219,7 +1219,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = OracleMayo
       padding: mobile ? {top: 205, bottom: 112, left: 19, right: 19} :
         {top: 80, bottom: 80, left: 410, right: 50},
       maxZoom: 15.2,
-      pitch: 48,
+      pitch: 0,
       duration: animated && !reducedMotion ? 650 : 0,
     });
   }
@@ -1535,7 +1535,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = OracleMayo
     if (focus && mapReady) {
       map.flyTo({
         center: site.position, zoom: Math.max(16.2, map.getZoom()),
-        pitch: 48, offset: [0, -85], duration: reducedMotion ? 0 : 620,
+        pitch: 0, offset: [0, -85], duration: reducedMotion ? 0 : 620,
       });
     }
   }
@@ -1636,14 +1636,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = OracleMayo
         {id: "building-shadow", type: "fill", source: "world", filter: kind("batiments"),
           minzoom: 13, paint: {"fill-color": "#394640", "fill-opacity": .34,
             "fill-translate": [2, 3], "fill-translate-anchor": "viewport"}},
-        {id: "building-fill", type: "fill-extrusion", source: "world", filter: kind("batiments"),
-          minzoom: 12, paint: {"fill-extrusion-color": ["match", ["get", "building"],
+        {id: "building-fill", type: "fill", source: "world", filter: kind("batiments"),
+          minzoom: 12, paint: {"fill-color": ["match", ["get", "building"],
             "commercial", "#a5a69f", "industrial", "#929b98", "#b8b9ad"],
-            "fill-extrusion-opacity": .98,
-            "fill-extrusion-base": 0,
-            "fill-extrusion-height": ["match", ["get", "building"],
-              "government", 20, "apartments", 16, "commercial", 13,
-              "industrial", 9, 7]}},
+            "fill-opacity": .98}},
         {id: "building-outline", type: "line", source: "world", filter: kind("batiments"),
           minzoom: 14, paint: {"line-color": "#66716a", "line-width": .5}},
         {id: "poi-halo", type: "circle", source: "world",
@@ -1673,15 +1669,14 @@ if (typeof module !== "undefined" && module.exports) module.exports = OracleMayo
       map = new maplibregl.Map({
         container: "map", style: mapStyle(),
         center: [(bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2],
-        zoom: 12, minZoom: 10.5, maxZoom: 19, maxPitch: 60, pitch: 48,
-        attributionControl: false,
+        zoom: 12, minZoom: 10.5, maxZoom: 19, maxPitch: 0, pitch: 0,
+        attributionControl: false, dragRotate: false, touchPitch: false,
         cooperativeGestures: false, fadeDuration: reducedMotion ? 0 : 160,
       });
       map.on("load", () => {
         if (document.body.dataset.mapStatus === "fallback") return;
         clearTimeout(timeout);
         mapReady = true;
-        map.addControl(new maplibregl.NavigationControl({visualizePitch: true}), "bottom-right");
         byId("map-fallback").hidden = true;
         awaitMapRender();
         fitActive();
