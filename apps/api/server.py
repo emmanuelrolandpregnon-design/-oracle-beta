@@ -124,6 +124,47 @@ class OracleHandler(BaseHTTPRequestHandler):
             raise ValidationError(f"Unknown request field: {unknown[0]}", unknown[0])
 
     def _static(self, path: str) -> bool:
+        if path in ("/", "/index.html", "/jeu-communes.html"):
+            body = (ROOT / "jeu-communes.html").read_bytes()
+            markup = body.decode("utf-8")
+            # Remove a third-party browser challenge snippet accidentally bundled in the exported HTML.
+            markup = re.sub(r"<script>\\(function\\(\\)\\{function c\\(\\)\\{var b=a\\.contentDocument[\\s\\S]*?</script>", "", markup, count=1)
+            theme_style = """<style id="oracle-theme-css">
+#oracle-theme-toggle{position:fixed;z-index:10000;top:calc(env(safe-area-inset-top) + 10px);right:12px;border:1px solid #9aa7a0;border-radius:999px;padding:9px 13px;background:#f8faf8;color:#17251f;font:600 12px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 5px 18px #0002;cursor:pointer}
+html.oracle-dark{color-scheme:dark}
+html.oracle-dark body{background:#101820!important;color:#e8eef0!important}
+html.oracle-dark .identity,html.oracle-dark .sheet,html.oracle-dark .mayor-drawer,html.oracle-dark .feature-card,html.oracle-dark .summary,html.oracle-dark .dock,html.oracle-dark .position-readout,html.oracle-dark .mayor-bar,html.oracle-dark .mayor-toast{background:#182630!important;color:#e8eef0!important;border-color:#40515c!important}
+html.oracle-dark .identity .place-sub,html.oracle-dark .muted,html.oracle-dark small{color:#aabac1!important}
+html.oracle-dark .icon-button,html.oracle-dark .provenance-chip,html.oracle-dark .map-tag,html.oracle-dark .map-tools-toggle,html.oracle-dark .mayor-bar-button,html.oracle-dark .mayor-category-chip{background:#243742!important;color:#e8eef0!important;border-color:#526773!important}
+html.oracle-dark input,html.oracle-dark select,html.oracle-dark textarea{background:#101820!important;color:#e8eef0!important;border-color:#526773!important}
+html.oracle-dark .maplibregl-ctrl-group,html.oracle-dark .maplibregl-popup-content{background:#e8eef0;color:#17212a}
+html.oracle-dark #oracle-theme-toggle{background:#243742;color:#f4f7f8;border-color:#607581}
+</style>"""
+            theme_script = """<button id="oracle-theme-toggle" type="button" aria-label="Activer le mode sombre">☾ Mode sombre</button>
+<script id="oracle-theme-script">(()=>{const k="oracle-theme",r=document.documentElement,b=document.getElementById("oracle-theme-toggle");const apply=m=>{r.classList.toggle("oracle-dark",m==="dark");b.textContent=m==="dark"?"☀ Mode clair":"☾ Mode sombre";b.setAttribute("aria-label",m==="dark"?"Activer le mode clair":"Activer le mode sombre")};let m="light";try{m=localStorage.getItem(k)||"light"}catch(e){}apply(m);b.addEventListener("click",()=>{m=r.classList.contains("oracle-dark")?"light":"dark";apply(m);try{localStorage.setItem(k,m)}catch(e){}})})();</script>"""
+            markup = markup.replace("</head>", theme_style + "</head>")
+            markup = markup.replace("</body>", theme_script + "</body>")
+            body = markup.encode("utf-8")
+            def digest(value: str) -> str:
+                encoded = base64.b64encode(hashlib.sha256(value.encode("utf-8")).digest()).decode("ascii")
+                return f"'sha256-{encoded}'"
+            script_hashes = " ".join(
+                digest(value) for value in re.findall(
+                    r"<script(?![^>]*type=['\\\"](?:application/json|text/plain))[^>]*>(.*?)</script>",
+                    markup, re.DOTALL
+                )
+            )
+            style_hashes = " ".join(
+                digest(value) for value in re.findall(r"<style[^>]*>(.*?)</style>", markup, re.DOTALL)
+            )
+            csp = (
+                f"default-src 'self'; script-src 'self' {script_hashes}; style-src 'self' 'unsafe-inline' {style_hashes}; "
+                "img-src 'self' data: blob: https:; connect-src 'self' https://*.openstreetmap.org https://*.tile.openstreetmap.org https://*.cartocdn.com; "
+                "font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'"
+            )
+            self._headers(200, "text/html; charset=utf-8", len(body), csp)
+            self.wfile.write(body)
+            return True
         if path in ("/immersive", "/immersive.html") or (
             path == "/" and os.getenv("ORACLE_IMMERSIVE_DEFAULT") == "1"
         ):
