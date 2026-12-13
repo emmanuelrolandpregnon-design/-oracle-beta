@@ -1,4 +1,4 @@
-"""Start the existing ORACLE HTTP service as an invite-only Railway beta.
+"""Start the existing ORACLE HTTP service as an public Railway deployment.
 
 Railway mounts one persistent volume at /data. The process starts as root only
 long enough to make that volume writable, then runs the application as oracle.
@@ -21,7 +21,7 @@ def main() -> None:
         str(root),
         os.environ.get("PYTHONPATH", ""),
     ))
-    os.environ["ORACLE_BETA_AUTH_REQUIRED"] = "1"
+    os.environ["ORACLE_BETA_AUTH_REQUIRED"] = "0"
 
     port = os.environ.get("PORT", "8000")
     if not port.isdecimal() or not 1 <= int(port) <= 65535:
