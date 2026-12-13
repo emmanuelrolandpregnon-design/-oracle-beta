@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORACLE — Une simulation vivante de la société</title>
+<meta name="description" content="ORACLE est une plateforme immersive de simulation politique, sociale et économique. Point de départ : la Côte d’Ivoire.">
+<meta name="theme-color" content="#FAFAF8">
+<meta property="og:title" content="ORACLE — Une simulation vivante de la société">
+<meta property="og:description" content="Façonnez le territoire. Dirigez le peuple. Changez l’avenir.">
+<meta property="og:type" content="website">
+<script>(function(){var t=null;try{t=localStorage.getItem('oracle-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<style>
+:root{
+  --paper:#FAFAF8; --paper-warm:#F5F4F0; --ink:#141412; --ink-2:#3A3A38;
+  --muted:#666663; --faint:#8A8A86; --rule:#E4E4DF; --rule-strong:#D2D2CC;
+  --accent:#2F5BFF; --accent-soft:#EEF2FF; --accent-deep:#1D44E8;
+  --max:1120px; --transition:220ms cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;font-size:16px;overflow-x:hidden;min-height:100vh}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul{list-style:none}
+
+.container{width:min(var(--max),calc(100% - 48px));margin:0 auto}
+
+/* Header */
+.site-header{position:fixed;top:16px;left:0;right:0;z-index:100;padding:0 24px;pointer-events:none}
+.nav-bar{pointer-events:auto;max-width:var(--max);margin:0 auto;height:56px;display:flex;align-items:center;gap:20px;padding:0 8px 0 20px;background:rgba(250,250,248,.86);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);border:1px solid rgba(20,20,18,.08);border-radius:999px;box-shadow:0 4px 24px -8px rgba(20,20,18,.08);transition:box-shadow 300ms ease, background-color 300ms ease}
+.nav-bar.scrolled{box-shadow:0 10px 32px -10px rgba(20,20,18,.16);background:rgba(250,250,248,.96)}
+.brand{font-size:17px;font-weight:700;letter-spacing:-.04em;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;padding:6px 0}
+.brand-dot{color:var(--accent)}
+.brand-sub{font-weight:500;color:var(--muted);font-size:14px;margin-left:6px;letter-spacing:-.01em;display:none}
+@media(min-width:980px){.brand-sub{display:inline}}
+.nav-links{display:none;align-items:center;gap:2px;margin-left:8px}
+.nav-links button{font-size:13px;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color var(--transition),background-color var(--transition);white-space:nowrap}
+.nav-links button:hover{color:var(--ink);background:rgba(20,20,18,.04)}
+.nav-links button.active{color:var(--ink);background:rgba(20,20,18,.06)}
+.nav-links button .slash{color:var(--accent);margin-right:2px}
+@media(min-width:860px){.nav-links{display:flex}}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;transition:transform var(--transition),background-color var(--transition),box-shadow var(--transition);white-space:nowrap}
+.btn-primary:hover{background:#2a2a28;transform:translateY(-1px);box-shadow:0 8px 20px -8px rgba(20,20,18,.35)}
+.btn-primary .arrow{transition:transform var(--transition)}
+.btn-primary:hover .arrow{transform:translateX(3px)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--rule-strong);background:transparent;transition:all var(--transition);white-space:nowrap}
+.btn-secondary:hover{background:#fff;border-color:#bdbdb7;transform:translateY(-1px)}
+.nav-cta-desktop{display:none}
+@media(min-width:860px){.nav-cta-desktop{display:inline-flex}}
+
+/* Mobile nav */
+.mobile-nav{display:none;position:fixed;bottom:16px;left:16px;right:16px;z-index:100;background:rgba(250,250,248,.94);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);border:1px solid rgba(20,20,18,.08);border-radius:20px;box-shadow:0 10px 30px -10px rgba(20,20,18,.18);padding:8px}
+.mobile-nav-inner{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.mobile-nav button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;font-size:10px;font-weight:600;color:var(--muted);transition:all var(--transition)}
+.mobile-nav button:hover,.mobile-nav button.active{color:var(--ink);background:rgba(20,20,18,.04)}
+.mobile-nav button svg{width:18px;height:18px}
+@media(max-width:859px){.mobile-nav{display:block}body{padding-bottom:100px}}
+
+/* Section switcher */
+.page-section{display:none;min-height:calc(100vh - 0px);padding-top:112px;padding-bottom:48px}
+.page-section.active{display:block}
+.section-animate{animation:sectionIn 520ms cubic-bezier(.16,1,.3,1)}
+@keyframes sectionIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* Shared */
+.label{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.label::before{content:"";width:18px;height:1px;background:var(--accent);flex-shrink:0}
+.h1{font-size:clamp(40px,6.5vw,78px);line-height:.96;letter-spacing:-.045em;font-weight:650;margin-bottom:24px;max-width:860px}
+.h1 .accent{color:var(--accent);position:relative;display:inline-block}
+.h1 .accent::after{content:"";position:absolute;left:0;bottom:.06em;width:100%;height:.38em;background:rgba(47,91,255,.10);border-radius:2px;z-index:-1}
+.h2{font-size:clamp(28px,4.2vw,44px);line-height:1.1;letter-spacing:-.035em;font-weight:650;margin-bottom:16px;max-width:760px}
+.lede{font-size:18px;line-height:1.8;color:var(--muted);max-width:640px}
+.muted{color:var(--muted)}
+.rule{border:0;border-top:1px solid var(--rule);margin:28px 0}
+
+/* Hero */
+.hero-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:end;min-height:calc(100vh - 170px)}
+@media(min-width:940px){.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:26px;flex-wrap:wrap}
+.eyebrow-line{width:28px;height:1px;background:var(--accent);flex-shrink:0}
+.eyebrow-dot{width:4px;height:4px;border-radius:50%;background:#b8b8b2;flex-shrink:0}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:32px;margin-bottom:28px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:24px;border-top:1px solid var(--rule);font-size:13px}
+.meta-item{display:inline-flex;align-items:center;gap:8px}
+.meta-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.meta-value{color:var(--ink-2);font-weight:500}
+.status-dot{width:7px;height:7px;background:#22a06a;border-radius:50%;display:inline-block;box-shadow:0 0 0 4px rgba(34,160,106,.12);flex-shrink:0}
+.tagline{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 14px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.tagline .sep{color:var(--accent);font-weight:700}
+
+/* Console */
+.oracle-console{max-width:500px;margin-left:auto;width:100%;background:#1f2430;color:#f5f6f8;border-radius:24px;border:1px solid #343c4a;box-shadow:0 24px 60px -20px rgba(20,20,18,.28);overflow:hidden}
+.console-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid #3a4353;background:#262c38}
+.console-brand{font-size:14px;font-weight:700;letter-spacing:-.02em}
+.console-brand span{color:#8aa3ff}
+.live-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d6dbe5}
+.live-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#69d5b2;box-shadow:0 0 0 4px rgba(105,213,178,.12)}
+.console-main{padding:20px}
+.console-kicker{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9aa6b8;margin-bottom:10px}
+.console-title{font-size:24px;line-height:1.15;letter-spacing:-.03em;font-weight:650;margin-bottom:10px;max-width:340px}
+.console-sub{font-size:13px;line-height:1.7;color:#b4bfce;max-width:360px;margin-bottom:18px}
+.map-panel{position:relative;height:240px;border-radius:16px;background:linear-gradient(180deg,#2a3342 0%,#202835 100%);border:1px solid #3c4657;overflow:hidden}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px}
+.map-shape{position:absolute;inset:0;width:100%;height:100%;padding:18px}
+.map-pin{position:absolute;width:10px;height:10px;border-radius:50%;background:#8aa3ff;box-shadow:0 0 0 5px rgba(138,163,255,.14)}
+.pin-one{left:28%;top:34%}.pin-two{left:58%;top:48%;background:#69d5b2;box-shadow:0 0 0 5px rgba(105,213,178,.14)}.pin-three{left:72%;top:30%}
+.map-caption{position:absolute;left:14px;bottom:12px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#aeb9c9;background:rgba(20,24,31,.62);padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.08)}
+.console-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.console-stat{padding:12px;border-radius:12px;background:#2a3140;border:1px solid #3a4354}
+.console-stat strong{display:block;font-size:15px;color:#fff;margin-bottom:4px;font-weight:650;letter-spacing:-.01em}
+.console-stat span{display:block;font-size:10px;line-height:1.5;color:#aeb8c9;text-transform:uppercase;letter-spacing:.06em}
+.console-foot{padding:12px 20px;border-top:1px solid #3a4353;font-size:10px;color:#9aa5b6;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* Content layouts */
+.split{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
+@media(min-width:920px){.split{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px}}
+.stack{display:flex;flex-direction:column;gap:16px}
+.text-block p{font-size:16px;line-height:1.85;color:var(--ink-2);margin-bottom:14px}
+.text-block p:last-child{margin-bottom:0}
+.text-block strong{color:var(--ink)}
+
+/* Cards */
+.cards-3{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.cards-3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.cards-3{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:24px;transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px -16px rgba(20,20,18,.12);border-color:#d6d6d0}
+.card-index{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.06em;margin-bottom:14px;display:block}
+.card h3{font-size:19px;line-height:1.25;letter-spacing:-.02em;font-weight:650;margin-bottom:8px}
+.card p{font-size:14px;line-height:1.75;color:var(--muted)}
+.card ul{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.card li{font-size:13px;line-height:1.7;color:var(--muted);padding-left:14px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#b7c6ff}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:700px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1060px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{padding:22px;border-radius:18px;background:#fff;border:1px solid var(--rule);min-height:150px}
+.step-no{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.06em;margin-bottom:14px}
+.step h3{font-size:18px;line-height:1.2;letter-spacing:-.02em;font-weight:650;margin-bottom:8px}
+.step p{font-size:14px;line-height:1.7;color:var(--muted)}
+
+/* Commune cards */
+.commune-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.commune-grid{grid-template-columns:repeat(3,1fr)}}
+.commune-card{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition);min-height:190px}
+.commune-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px -16px rgba(20,20,18,.12);border-color:#d6d6d0}
+.commune-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.commune-badge{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);border:1px solid #dbe4ff;white-space:nowrap}
+.commune-card h3{font-size:24px;line-height:1.1;letter-spacing:-.03em;font-weight:650}
+.commune-card p{font-size:14px;line-height:1.75;color:var(--muted);flex:1}
+.commune-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);margin-top:auto;padding-top:4px;transition:gap var(--transition),color var(--transition)}
+.commune-link:hover{color:var(--accent);gap:12px}
+.commune-link svg{width:14px;height:14px}
+
+/* Note */
+.note{padding:16px 18px;background:#fff;border:1px solid var(--rule);border-radius:14px;display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:13px;line-height:1.75}
+.note-ico{width:22px;height:22px;border-radius:999px;border:1px solid var(--rule-strong);display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:var(--faint);flex-shrink:0;margin-top:1px}
+.note strong{color:var(--ink-2)}
+
+/* LAB */
+.lab-panel{background:#171c25;color:#fff;border-radius:24px;padding:30px;display:grid;grid-template-columns:1fr;gap:24px;align-items:start;overflow:hidden;position:relative}
+@media(min-width:900px){.lab-panel{grid-template-columns:1fr .9fr;padding:34px;gap:32px}}
+.lab-panel:after{content:'';position:absolute;width:330px;height:330px;border-radius:50%;right:-110px;top:-170px;background:radial-gradient(circle,rgba(93,128,255,.28),transparent 70%);pointer-events:none}
+.lab-panel .label{color:#b4bfd0}
+.lab-panel .label::before{background:#8aa3ff}
+.lab-panel h3{font-size:clamp(24px,4vw,36px);line-height:1.1;letter-spacing:-.04em;margin-bottom:14px;max-width:520px}
+.lab-panel p{color:#b7c0cf;line-height:1.75;font-size:15px;max-width:560px}
+.lab-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.lab-tags span{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 12px;font-size:11px;color:#dbe2ef}
+.lab-side{position:relative;z-index:1;border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:18px;background:rgba(255,255,255,.045)}
+.lab-side-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;color:#c6cfdd}
+.lab-side-row:last-of-type{border-bottom:0}
+.lab-side-row b{color:#fff;font-weight:600}
+
+/* Contact */
+.contact-wrap{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
+@media(min-width:900px){.contact-wrap{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px}}
+.contact-heading{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.04em;font-weight:650;margin-bottom:18px;max-width:600px}
+.contact-mail{display:inline-flex;font-size:clamp(17px,2.2vw,22px);font-weight:550;letter-spacing:-.02em;color:var(--ink);border-bottom:2px solid #cfd8ff;padding-bottom:4px;transition:all var(--transition);word-break:break-word;margin-top:10px}
+.contact-mail:hover{color:var(--accent);border-color:var(--accent)}
+.contact-cards{display:grid;gap:0}
+.contact-card{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--rule);transition:all var(--transition)}
+.contact-card:first-child{border-top:1px solid var(--rule)}
+.contact-card-label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.contact-card-value{font-size:15px;color:var(--ink);font-weight:500;line-height:1.5}
+.contact-card-action{font-size:13px;font-weight:600;color:var(--muted);padding:10px 16px;border:1px solid var(--rule);border-radius:999px;transition:all var(--transition);white-space:nowrap;flex-shrink:0;background:#fff}
+a.contact-card:hover .contact-card-action{color:var(--accent);border-color:#cfd8ff}
+
+/* Footer */
+.site-footer{padding:24px 0 40px;border-top:1px solid var(--rule);margin-top:20px}
+.footer-inner{display:flex;flex-direction:column;gap:14px;align-items:flex-start;justify-content:space-between}
+@media(min-width:760px){.footer-inner{flex-direction:row;align-items:flex-end}}
+.footer-brand{font-size:16px;font-weight:700;letter-spacing:-.03em;margin-bottom:6px}
+.footer-copy{font-size:12px;color:var(--muted);line-height:1.7;max-width:640px}
+.footer-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.footer-links button{font-size:13px;color:var(--muted);transition:color var(--transition);font-weight:500}
+.footer-links button:hover{color:var(--ink)}
+
+/* Intro */
+.intro{position:fixed;inset:0;background:#141412;color:#FAFAF8;display:none;align-items:center;justify-content:center;z-index:500;transition:opacity 600ms cubic-bezier(.16,1,.3,1),visibility 600ms cubic-bezier(.16,1,.3,1)}
+body.js-motion .intro{display:flex}
+.intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{text-align:center}
+.intro-mark{font-size:clamp(36px,6vw,64px);font-weight:700;letter-spacing:-.05em;line-height:1;margin-bottom:16px;opacity:0;transform:translateY(16px) scale(.98);animation:introMarkIn 700ms cubic-bezier(.16,1,.3,1) forwards}
+.intro-mark .dot{color:#5b7fff}
+.intro-line{width:120px;height:1px;background:rgba(250,250,248,.18);margin:0 auto;position:relative;overflow:hidden;opacity:0;animation:fadeOnly 400ms ease 250ms forwards}
+.intro-line::after{content:"";position:absolute;inset:0;background:#5b7fff;transform:scaleX(0);transform-origin:left;animation:lineFill 900ms cubic-bezier(.16,1,.3,1) 300ms forwards}
+.intro-tag{margin-top:18px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,250,248,.55);opacity:0;animation:fadeOnly 500ms ease 450ms forwards}
+@keyframes introMarkIn{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lineFill{to{transform:scaleX(1)}}
+@keyframes fadeOnly{to{opacity:1}}
+
+/* Scroll progress */
+.scroll-progress{position:fixed;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--accent),#7c9aff);transform:scaleX(0);transform-origin:left;z-index:200;pointer-events:none;transition:transform 120ms linear}
+
+/* Ambient */
+.ambient{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.ambient::before{content:"";position:absolute;top:-80px;right:-6%;width:min(620px,60vw);height:min(620px,60vw);background:radial-gradient(circle at 35% 35%,rgba(47,91,255,.11),rgba(47,91,255,0) 70%);filter:blur(6px);animation:ambientDrift 14s ease-in-out infinite alternate}
+@keyframes ambientDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-28px,22px,0) scale(1.05)}}
+.section-inner{position:relative;z-index:1}
+
+/* Reveal */
+.reveal{opacity:1;transform:none}
+body.js-motion .reveal{opacity:0;transform:translateY(20px);transition:opacity 700ms cubic-bezier(.16,1,.3,1),transform 700ms cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}
+body.js-motion .reveal.visible{opacity:1;transform:translateY(0)}
+body.js-motion .stagger .stagger-item{opacity:0;transform:translateY(16px);transition:opacity 650ms cubic-bezier(.16,1,.3,1),transform 650ms cubic-bezier(.16,1,.3,1)}
+body.js-motion .stagger.visible .stagger-item{opacity:1;transform:translateY(0)}
+
+/* Focus */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+@media (prefers-reduced-motion: reduce){
+  .section-animate{animation:none}
+  .intro{display:none !important}
+  .ambient::before{animation:none}
+  .scroll-progress{transition:none}
+}
+</style>
+<style>
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1px solid var(--rule-strong);font-size:17px;flex-shrink:0}
+html[data-theme="dark"]{color-scheme:dark;--paper:#0F1218;--paper-warm:#151922;--ink:#F1F2F4;--ink-2:#D0D4DC;--muted:#A6ADBA;--faint:#8E96A4;--rule:#2A303C;--rule-strong:#3B4352;--accent:#8AA3FF;--accent-soft:#1B2440;--accent-deep:#A9BBFF}
+html[data-theme="dark"] :is(.nav-bar,.nav-bar.scrolled,.mobile-nav){background:rgba(21,25,34,.95);border-color:var(--rule)}
+html[data-theme="dark"] :is(.nav-links button:hover,.nav-links button.active,.mobile-nav button:hover,.mobile-nav button.active){background:rgba(255,255,255,.08)}
+html[data-theme="dark"] :is(.note,.contact-card-action){background:#181D27;border-color:var(--rule)}
+html[data-theme="dark"] .btn-primary{background:#F1F2F4;color:#11141B}
+html[data-theme="dark"] .btn-primary:hover{background:#fff}
+html[data-theme="dark"] :is(.btn-secondary:hover,.card,.step,.commune-card){background:#181D27;border-color:var(--rule)}
+</style>
+</head>
+
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <div class="intro-mark">OR<span class="dot">.</span></div>
+    <div class="intro-line"></div>
+    <p class="intro-tag">Simulation vivante de la société</p>
+  </div>
+</div>
+<script>(function(){var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduce)document.body.classList.add('js-motion')})();</script>
+
+<header class="site-header">
+  <div class="nav-bar" id="navBar">
+    <a class="brand" href="#accueil" data-section="accueil" aria-label="ORACLE accueil">
+      ORACLE<span class="brand-dot">.</span>
+      <span class="brand-sub">by ER Digital</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <button type="button" data-section="accueil" class="active"><span class="slash">/</span>accueil</button>
+      <button type="button" data-section="concept"><span class="slash">/</span>concept</button>
+      <button type="button" data-section="jeu"><span class="slash">/</span>le jeu</button>
+      <button type="button" data-section="lab"><span class="slash">/</span>lab</button>
+      <button type="button" data-section="contact"><span class="slash">/</span>contact</button>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" id="themeToggle" class="theme-toggle">☾</button>
+      <button class="btn-primary nav-cta-desktop" type="button" data-section="contact">
+        <span>Discuter du projet</span>
+        <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" aria-label="Navigation mobile">
+  <div class="mobile-nav-inner">
+    <button type="button" data-section="accueil" class="active" aria-label="Accueil">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-4.5h-5V21H5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>Accueil</span>
+    </button>
+    <button type="button" data-section="concept" aria-label="Concept">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Concept</span>
+    </button>
+    <button type="button" data-section="jeu" aria-label="Le jeu">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8h10a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3h-2l-1.5 1.5a1 1 0 0 1-1.7-.7V16H7a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="1.6"/><path d="M8 12h3m-1.5-1.5v3M15.5 11.5h.01M17.5 12.5h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Jeu</span>
+    </button>
+    <button type="button" data-section="lab" aria-label="LAB">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3h6M10 3v5l-4.5 7.8A2 2 0 0 0 7.2 19h9.6a2 2 0 0 0 1.7-3.2L14 8V3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>LAB</span>
+    </button>
+    <button type="button" data-section="contact" aria-label="Contact">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7l8 6 8-6M5 19h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Contact</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ACCUEIL -->
+  <section class="page-section active" id="section-accueil" data-section-panel="accueil">
+    <div class="ambient"></div>
+    <div class="container section-inner">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow reveal" style="--d:60ms">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>Politique</span><span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Sociale</span><span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Économique</span>
+          </p>
+
+          <h1 class="h1 reveal" style="--d:140ms">Une simulation vivante<br><span class="accent">de la société.</span></h1>
+
+          <p class="lede reveal" style="--d:240ms">
+            ORACLE permet d’expérimenter la gouvernance, de façonner des territoires et de vivre les conséquences de ses décisions — en commençant par la Côte d’Ivoire.
+          </p>
+
+          <div class="hero-actions reveal" style="--d:340ms">
+            <button class="btn-primary" type="button" data-section="jeu">
+              <span>Explorer le projet</span>
+              <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="btn-secondary" type="button" data-section="concept">Voir le concept</button>
+          </div>
+
+          <div class="hero-meta reveal" style="--d:420ms">
+            <div class="meta-item"><span class="meta-label">Départ</span><span class="meta-value">Côte d’Ivoire</span></div>
+            <div class="meta-item"><span class="meta-label">Portée</span><span class="meta-value">Afrique &amp; international</span></div>
+            <div class="meta-item"><span class="status-dot" aria-hidden="true"></span><span class="meta-value">En développement</span></div>
+          </div>
+
+          <p class="tagline reveal" style="--d:500ms">
+            <span>Façonnez le territoire</span><span class="sep">/</span>
+            <span>Dirigez le peuple</span><span class="sep">/</span>
+            <span>Changez l’avenir</span>
+          </p>
+        </div>
+
+        <div class="oracle-console reveal" style="--d:260ms" aria-label="Aperçu conceptuel ORACLE">
+          <div class="console-top">
+            <span class="console-brand">ORACLE<span>.</span></span>
+            <span class="live-pill">Aperçu conceptuel</span>
+          </div>
+          <div class="console-main">
+            <p class="console-kicker">SIMULATION / APERÇU</p>
+            <h2 class="console-title">Un territoire. Des choix. Des conséquences.</h2>
+            <p class="console-sub">Interface illustrative du monde de simulation.</p>
+            <div class="map-panel">
+              <div class="map-grid"></div>
+              <svg class="map-shape" viewBox="0 0 420 210" fill="none" aria-hidden="true">
+                <path d="M55 48L95 30L139 42L174 26L211 47L250 40L282 65L321 59L357 88L343 122L365 153L329 176L284 164L248 185L209 169L171 181L136 157L99 163L78 128L47 108L55 48Z" stroke="#7f91aa" stroke-width="1.4" stroke-dasharray="5 5"/>
+                <path d="M82 71L142 91L184 70L229 100L276 84L321 111M102 139L157 117L207 145L256 125L309 148" stroke="#53657d" stroke-width="1.2"/>
+                <path d="M143 91L157 117L207 145L229 100L276 84" stroke="#8aa3ff" stroke-width="1.5" opacity=".8"/>
+                <circle cx="143" cy="91" r="4" fill="#8aa3ff"/><circle cx="207" cy="145" r="4" fill="#69d5b2"/><circle cx="276" cy="84" r="4" fill="#8aa3ff"/>
+              </svg>
+              <span class="map-pin pin-one"></span><span class="map-pin pin-two"></span><span class="map-pin pin-three"></span>
+              <span class="map-caption">Espace de simulation</span>
+            </div>
+            <div class="console-stats">
+              <div class="console-stat"><strong>Local → National</strong><span>Progression</span></div>
+              <div class="console-stat"><strong>CI</strong><span>Territoire initial</span></div>
+              <div class="console-stat"><strong>∞</strong><span>Scénarios</span></div>
+            </div>
+          </div>
+          <div class="console-foot"><span>ORACLE / ER DIGITAL</span><span>Prototype en évolution</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section class="page-section" id="section-concept" data-section-panel="concept">
+    <div class="container section-inner">
+      <div class="split">
+        <div>
+          <p class="label reveal" style="--d:60ms">Le concept</p>
+          <h2 class="h2 reveal" style="--d:120ms">Comprendre la société en vivant ses choix.</h2>
+          <p class="lede reveal" style="--d:180ms; margin-bottom:24px">
+            ORACLE transforme la gouvernance en expérience interactive : des scénarios réalistes, des décisions, des conséquences.
+          </p>
+          <div class="note reveal" style="--d:260ms; margin-top:24px;">
+            <span class="note-ico">ⓘ</span>
+            <div><strong>Projet en développement.</strong> Les fonctionnalités présentées décrivent la vision du produit, pas une bêta complète.</div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <article class="card reveal" style="--d:120ms">
+            <span class="card-index">01 / VISION</span>
+            <h3>Une simulation ancrée dans le réel</h3>
+            <p>Partir de la Côte d’Ivoire, modéliser des territoires et des défis concrets, puis ouvrir la simulation à l’Afrique et au monde.</p>
+          </article>
+          <article class="card reveal" style="--d:200ms">
+            <span class="card-index">02 / MISSION</span>
+            <h3>Apprendre par les conséquences</h3>
+            <p>Permettre de comprendre le leadership et la gouvernance en vivant l’impact des décisions, pas seulement en les observant.</p>
+          </article>
+          <article class="card reveal" style="--d:280ms">
+            <span class="card-index">03 / DIFFÉRENCE</span>
+            <h3>Jeu + recherche</h3>
+            <p>Décisions à conséquences visibles, perspective africaine au centre, et un pont entre gameplay et analyse (ORACLE LAB).</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JEU -->
+  <section class="page-section" id="section-jeu" data-section-panel="jeu">
+    <div class="container section-inner">
+      <div class="split" style="margin-bottom:28px;">
+        <div>
+          <p class="label reveal" style="--d:60ms">01 / Le jeu</p>
+          <h2 class="h2 reveal" style="--d:120ms">Du quartier à la nation.</h2>
+          <p class="lede reveal" style="--d:180ms">Construisez un territoire, prenez des décisions, mesurez leurs effets.</p>
+        </div>
+        <div class="reveal" style="--d:180ms">
+          <div class="note">
+            <span class="note-ico">◷</span>
+            <div><strong>Progression visée.</strong> Quartier → Maire → Gouverneur → Président : le concept du jeu, en cours de construction.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps stagger" style="margin-bottom:28px;">
+        <article class="step stagger-item" style="transition-delay:0ms">
+          <span class="step-no">NIVEAU 01</span>
+          <h3>Quartier</h3>
+          <p>Répondre aux besoins locaux et bâtir la confiance.</p>
+        </article>
+        <article class="step stagger-item" style="transition-delay:70ms">
+          <span class="step-no">NIVEAU 02</span>
+          <h3>Maire</h3>
+          <p>Gérer services, budgets et priorités d’une commune.</p>
+        </article>
+        <article class="step stagger-item" style="transition-delay:140ms">
+          <span class="step-no">NIVEAU 03</span>
+          <h3>Gouverneur</h3>
+          <p>Arbitrer à l’échelle régionale.</p>
+        </article>
+        <article class="step stagger-item" style="transition-delay:210ms">
+          <span class="step-no">NIVEAU 04</span>
+          <h3>Président</h3>
+          <p>Décider pour le pays, sur le long terme.</p>
+        </article>
+      </div>
+
+      <div style="display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
+        <div>
+          <p class="label reveal" style="--d:60ms; margin-bottom:10px;">Communes jouables (prototype)</p>
+          <p class="muted reveal" style="--d:100ms; font-size:14px; line-height:1.7; max-width:620px;">Trois communes d’Abidjan pour commencer la simulation.</p>
+        </div>
+        <a class="btn-secondary reveal" style="--d:120ms" href="./jeu-communes.html">
+          <span>Ouvrir la simulation</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="commune-grid stagger">
+        <a class="commune-card stagger-item" style="transition-delay:0ms" href="./jeu-communes.html">
+          <div class="commune-top">
+            <span class="commune-badge">Abidjan</span>
+            <span class="card-index" style="margin:0;">01</span>
+          </div>
+          <h3>Plateau</h3>
+          <p>Cœur administratif et économique — des choix à fort impact.</p>
+          <span class="commune-link">Explorer <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="commune-card stagger-item" style="transition-delay:90ms" href="./jeu-communes.html">
+          <div class="commune-top">
+            <span class="commune-badge">Abidjan</span>
+            <span class="card-index" style="margin:0;">02</span>
+          </div>
+          <h3>Treichville</h3>
+          <p>Commune vivante et commerciale — équilibre services &amp; activité.</p>
+          <span class="commune-link">Explorer <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="commune-card stagger-item" style="transition-delay:180ms" href="./jeu-communes.html">
+          <div class="commune-top">
+            <span class="commune-badge">Abidjan</span>
+            <span class="card-index" style="margin:0;">03</span>
+          </div>
+          <h3>Adjamé</h3>
+          <p>Carrefour populaire et dynamique — gestion des flux et des besoins.</p>
+          <span class="commune-link">Explorer <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAB -->
+  <section class="page-section" id="section-lab" data-section-panel="lab">
+    <div class="container section-inner">
+      <p class="label reveal" style="--d:60ms">02 / ORACLE LAB</p>
+      <h2 class="h2 reveal" style="--d:120ms">Tester des scénarios. Comparer des futurs.</h2>
+      <p class="lede reveal" style="--d:180ms; margin-bottom:28px">Un espace pour chercheurs, étudiants et institutions — distinct du jeu.</p>
+
+      <div class="lab-panel reveal" style="--d:240ms; margin-top:28px;">
+        <div>
+          <p class="label">Environnement de recherche</p>
+          <h3>De l’expérience à l’expérimentation.</h3>
+          <p>Configurer des scénarios, tester des politiques alternatives, comparer les résultats et étudier les dynamiques sociales.</p>
+          <div class="lab-tags">
+            <span>Scénarios</span><span>Politiques alternatives</span><span>Comparaison</span><span>Analyse</span>
+          </div>
+        </div>
+        <div class="lab-side">
+          <p class="console-kicker">MODULES CONCEPTUELS</p>
+          <div class="lab-side-row"><span>Configuration de scénarios</span><b>01</b></div>
+          <div class="lab-side-row"><span>Paramètres &amp; hypothèses</span><b>02</b></div>
+          <div class="lab-side-row"><span>Comparaison des résultats</span><b>03</b></div>
+          <div class="lab-side-row"><span>Analyse &amp; rapport</span><b>04</b></div>
+          <p style="font-size:10px;color:#929eaf;margin-top:14px;line-height:1.6">Capacités en cours de développement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page-section" id="section-contact" data-section-panel="contact">
+    <div class="container section-inner">
+      <div class="contact-wrap">
+        <div>
+          <p class="label reveal" style="--d:60ms">Contact</p>
+          <h2 class="contact-heading reveal" style="--d:120ms">Construisons ORACLE ensemble.</h2>
+          <p class="lede reveal" style="--d:180ms">Chercheur, partenaire, développeur ou curieux ? Parlons du projet.</p>
+          <a class="contact-mail reveal" style="--d:260ms" href="mailto:emmanuelrolandpregnon@gmail.com?subject=Projet%20ORACLE">emmanuelrolandpregnon@gmail.com</a>
+        </div>
+
+        <div class="contact-cards reveal" style="--d:200ms">
+          <a class="contact-card" href="mailto:emmanuelrolandpregnon@gmail.com?subject=Projet%20ORACLE">
+            <div><span class="contact-card-label">Email</span><span class="contact-card-value">Prise de contact</span></div>
+            <span class="contact-card-action">Écrire</span>
+          </a>
+          <a class="contact-card" href="https://github.com/emmanuelrolandpregnon-design/ORACLE" target="_blank" rel="noopener noreferrer">
+            <div><span class="contact-card-label">GitHub</span><span class="contact-card-value">Dépôt ORACLE</span></div>
+            <span class="contact-card-action">Voir</span>
+          </a>
+          <div class="contact-card">
+            <div><span class="contact-card-label">Développé par</span><span class="contact-card-value">ER Digital · Côte d’Ivoire</span></div>
+            <span class="contact-card-action" style="pointer-events:none;border-color:transparent;background:transparent;color:var(--faint)">CI</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer reveal" style="--d:320ms">
+        <div class="footer-inner">
+          <div>
+            <p class="footer-brand">ORACLE<span class="brand-dot">.</span></p>
+            <p class="footer-copy">© 2026 ORACLE · ER Digital, Côte d’Ivoire. Plateforme en développement — la vision décrite n’implique pas que toutes les fonctionnalités sont disponibles.</p>
+          </div>
+          <div class="footer-links">
+            <button type="button" data-section="accueil">Accueil</button>
+            <button type="button" data-section="concept">Concept</button>
+            <button type="button" data-section="jeu">Jeu</button>
+            <button type="button" data-section="contact">Contact</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var body = document.body;
+  var intro = document.getElementById('intro');
+  var progress = document.getElementById('scrollProgress');
+  var navBar = document.getElementById('navBar');
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-section-panel]'));
+  var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  var current = 'accueil';
+
+  function showSection(name, push){
+    var panel = document.querySelector('[data-section-panel="'+name+'"]');
+    if(!panel) name = 'accueil';
+    current = name;
+    panels.forEach(function(p){
+      var on = p.getAttribute('data-section-panel') === name;
+      p.classList.toggle('active', on);
+      if (on) {
+        p.classList.remove('section-animate');
+        // reflow to restart animation
+        void p.offsetWidth;
+        if (!prefersReduced) p.classList.add('section-animate');
+      }
+    });
+    triggers.forEach(function(t){
+      var on = t.getAttribute('data-section') === name;
+      t.classList.toggle('active', on);
+      if (t.tagName === 'BUTTON' && t.closest('.nav-links, .mobile-nav, .footer-links')) {
+        t.setAttribute('aria-current', on ? 'page' : 'false');
+      }
+    });
+    window.scrollTo({top: 0, behavior: prefersReduced ? 'auto' : 'smooth'});
+    if (push !== false) {
+      try { history.replaceState(null, '', '#' + name); } catch(e) { location.hash = name; }
+    }
+    // reveal items in the newly shown section
+    revealIn(panel || document.querySelector('[data-section-panel="'+name+'"]'));
+    updateProgress();
+  }
+
+  function revealIn(scope){
+    if(!scope) return;
+    var items = scope.querySelectorAll('.reveal, .stagger');
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      items.forEach(function(el){ el.classList.add('visible'); });
+      return;
+    }
+    items.forEach(function(el){
+      // elements already visible in active section: reveal immediately when in view
+      if (el.classList.contains('visible')) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight - 40 && r.bottom > 0) {
+        el.classList.add('visible');
+      }
+    });
+  }
+
+  // Global observer for reveal (works for currently active section)
+  var io = null;
+  function setupObserver(){
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal, .stagger').forEach(function(el){ el.classList.add('visible'); });
+      return;
+    }
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          // only reveal if inside active panel
+          var panel = entry.target.closest('[data-section-panel]');
+          if (!panel || panel.classList.contains('active')) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        }
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -30px 0px'});
+    document.querySelectorAll('.reveal, .stagger').forEach(function(el){ io.observe(el); });
+  }
+
+  triggers.forEach(function(t){
+    t.addEventListener('click', function(e){
+      var name = t.getAttribute('data-section');
+      if(!name) return;
+      // allow normal links that aren't section switches (none here except anchorless)
+      if (t.tagName === 'A' && t.getAttribute('href') && t.getAttribute('href').indexOf('./') === 0) return;
+      e.preventDefault();
+      showSection(name);
+    });
+  });
+
+  function updateProgress(){
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = docH > 0 ? Math.min(scrollTop / docH, 1) : 1;
+    if (progress) progress.style.transform = 'scaleX(' + ratio + ')';
+    if (navBar) {
+      if (scrollTop > 20) navBar.classList.add('scrolled');
+      else navBar.classList.remove('scrolled');
+    }
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+
+  // Init
+  if (prefersReduced) {
+    if (intro) intro.classList.add('hidden');
+  } else {
+    window.setTimeout(function(){ if (intro) intro.classList.add('hidden'); }, 1100);
+  }
+
+  setupObserver();
+
+  var hash = (location.hash || '').replace('#','');
+  var valid = panels.map(function(p){ return p.getAttribute('data-section-panel'); });
+  if (hash && valid.indexOf(hash) !== -1) {
+    showSection(hash, false);
+  } else {
+    showSection('accueil', false);
+  }
+
+  window.addEventListener('hashchange', function(){
+    var h = (location.hash || '').replace('#','');
+    if (h && valid.indexOf(h) !== -1) showSection(h, false);
+  });
+})();
+</script>
+<script>(function(){var r=document.documentElement,b=document.getElementById('themeToggle'),m=matchMedia('(prefers-color-scheme: dark)');
+function paint(){var d=r.getAttribute('data-theme')==='dark';b.textContent=d?'☀':'☾';var l=d?'Passer en mode clair':'Passer en mode sombre';b.setAttribute('aria-label',l);b.title=l;var c=document.querySelector('meta[name="theme-color"]');if(c)c.content=d?'#0F1218':'#FAFAF8'}
+b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('oracle-theme',t)}catch(e){}paint()});
+function sys(e){var s=null;try{s=localStorage.getItem('oracle-theme')}catch(x){}if(!s){r.setAttribute('data-theme',e.matches?'dark':'light');paint()}}
+if(m.addEventListener)m.addEventListener('change',sys);paint()})();</script>
+</body>
+</html>
