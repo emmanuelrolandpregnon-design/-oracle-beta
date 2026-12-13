@@ -9,6 +9,7 @@ COPY apps/web apps/web
 COPY packages/simulation_core packages/simulation_core
 COPY scripts/run_beta.py scripts/run_beta.py
 COPY ORACLE_Immersif.html ORACLE_Immersif.html
+COPY jeu-communes.html jeu-communes.html
 
 ENV PYTHONPATH=/opt/oracle/packages/simulation_core:/opt/oracle \
     PYTHONUNBUFFERED=1
